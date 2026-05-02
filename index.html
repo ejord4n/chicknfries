@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chick 'N Fries</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     🎨 VARIABLES — PALETA CHICK 'N FRIES
+     Extraída del logo: amarillo dorado + rojo-naranja + negro
+  ============================================ */
+  :root {
+    --color-primario: #E8350A;       /* rojo-naranja del fuego */
+    --color-secundario: #FFD700;     /* amarillo dorado del texto del logo */
+    --color-acento: #FF6B1A;         /* naranja medio */
+    --color-fondo: #0A0A0A;
+    --color-fondo2: #141414;
+    --color-fondo3: #1C1C1C;
+    --color-texto: #ffffff;
+    --color-texto-suave: #aaaaaa;
+    --fuente-titulo: 'Fredoka One', cursive;
+    --fuente-cuerpo: 'Nunito', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-cuerpo);
+    overflow-x: hidden;
+  }
+
+  /* ============================================
+     NAVBAR
+  ============================================ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 5%;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,215,0,0.08);
+    transition: all 0.3s ease;
+  }
+
+  .logo-nav {
+    height: 52px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(232,53,10,0.5));
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--color-secundario);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--color-secundario); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--color-primario);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 800 !important;
+    transition: background 0.3s, transform 0.2s !important;
+    box-shadow: 0 4px 16px rgba(232,53,10,0.4);
+  }
+
+  .nav-cta:hover {
+    background: var(--color-secundario) !important;
+    color: #000 !important;
+    transform: scale(1.05);
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* ============================================
+     HERO
+  ============================================ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.25);
+    transform: scale(1.05);
+    animation: bgZoom 8s ease-out forwards;
+  }
+
+  @keyframes bgZoom {
+    from { transform: scale(1.1); }
+    to   { transform: scale(1.0); }
+  }
+
+  /* Gradiente amarillo-naranja como el logo */
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,53,10,0.45) 0%, rgba(255,215,0,0.1) 60%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,215,0,0.15);
+    border: 1.5px solid rgba(255,215,0,0.4);
+    color: var(--color-secundario);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  }
+
+  .hero h1 .highlight {
+    color: var(--color-secundario);
+    display: block;
+    -webkit-text-stroke: 1px rgba(232,53,10,0.5);
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.4));
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    margin: 24px 0 40px;
+    line-height: 1.75;
+    max-width: 460px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.7s forwards;
+    font-weight: 600;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+    color: white;
+    padding: 15px 36px;
+    font-family: var(--fuente-cuerpo);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 6px 24px rgba(232,53,10,0.5);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(232,53,10,0.7);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-secundario);
+    padding: 15px 36px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,215,0,0.5);
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    background: var(--color-secundario);
+    color: #000;
+    border-color: var(--color-secundario);
+    transform: translateY(-3px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Deco glow */
+  .hero-deco {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, rgba(232,53,10,0.08) 40%, transparent 70%);
+    animation: pulse 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.7; }
+    50%       { transform: translateY(-50%) scale(1.15); opacity: 1; }
+  }
+
+  /* ============================================
+     TICKER
+  ============================================ */
+  .ticker {
+    background: linear-gradient(90deg, var(--color-primario), var(--color-acento), var(--color-primario));
+    background-size: 200% 100%;
+    animation: gradShift 6s ease infinite;
+    padding: 13px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @keyframes gradShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 28s linear infinite;
+  }
+
+  .ticker-inner span {
+    display: inline-block;
+    margin: 0 40px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  .ticker-inner span::before {
+    content: '🔥';
+    margin-right: 14px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ============================================
+     MENÚ — NUEVO DISEÑO ESTRUCTURADO
+  ============================================ */
+  .seccion { padding: 90px 5%; }
+
+  .seccion-header {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .seccion-header .etiqueta {
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .seccion-header h2 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+
+  .seccion-header h2 span { color: var(--color-secundario); }
+
+  /* Tabs de categorías principales */
+  .tabs-menu {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 9px 20px;
+    border: 2px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--color-texto-suave);
+    font-family: var(--fuente-cuerpo);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s;
+  }
+
+  .tab.activo, .tab:hover {
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: white;
+    box-shadow: 0 4px 14px rgba(232,53,10,0.4);
+  }
+
+  /* Bloque de cada categoría del menú */
+  .menu-categoria {
+    margin-bottom: 60px;
+  }
+
+  .menu-categoria-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid rgba(255,215,0,0.12);
+  }
+
+  .menu-categoria-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .menu-categoria-header h3 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--color-texto);
+    letter-spacing: 0.5px;
+  }
+
+  .menu-categoria-header h3 span {
+    color: var(--color-secundario);
+  }
+
+  /* Subsección dentro de categoría */
+  .menu-subseccion {
+    margin-bottom: 32px;
+  }
+
+  .menu-subseccion-titulo {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-primario);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .menu-subseccion-titulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(232,53,10,0.2);
+  }
+
+  /* Grid de items del menú */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  /* Ítem de menú tipo lista (sin imagen) */
+  .menu-item {
+    background: var(--color-fondo2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--color-primario), var(--color-secundario));
+    border-radius: 3px 0 0 3px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .menu-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(232,53,10,0.2);
+    border-color: rgba(255,215,0,0.12);
+  }
+
+  .menu-item:hover::before { opacity: 1; }
+
+  .menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .menu-item-nombre {
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem;
+    color: var(--color-texto);
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  .menu-item-precio {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--color-secundario);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .menu-item-desc {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  .menu-item-nota {
+    font-size: 0.75rem;
+    color: rgba(232,53,10,0.9);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .menu-item-badge {
+    display: inline-block;
+    background: var(--color-secundario);
+    color: #000;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+
+  /* Ítem destacado (paquete) */
+  .menu-item.destacado {
+    border-color: rgba(255,215,0,0.2);
+    background: linear-gradient(135deg, #1a1400 0%, var(--color-fondo2) 100%);
+  }
+
+  .menu-item.destacado::before { opacity: 1; }
+
+  /* Salsas / tags */
+  .salsas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .salsa-tag {
+    background: var(--color-fondo3);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+  }
+
+  .salsa-tag:hover {
+    border-color: var(--color-secundario);
+    color: var(--color-secundario);
+    background: rgba(255,215,0,0.06);
+  }
+
+  .precio { /* legacy, kept for compat */
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--color-secundario);
+    display: block;
+  }
+
+  /* ============================================
+     SECCIÓN SALSAS FEATURE
+  ============================================ */
+  .salsas-feature {
+    background: linear-gradient(135deg, #0f0800 0%, #1a0d00 50%, #0a0a0a 100%);
+    padding: 80px 5%;
+    border-top: 1px solid rgba(255,215,0,0.08);
+    border-bottom: 1px solid rgba(255,215,0,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .salsas-feature::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,53,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .salsas-feature-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .salsas-feature-texto .etiqueta {
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .salsas-feature-texto h2 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .salsas-feature-texto h2 span { color: var(--color-secundario); }
+
+  .salsas-feature-texto p {
+    color: var(--color-texto-suave);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .salsas-feature-tags {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .salsa-feature-item {
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .salsa-feature-item:hover {
+    border-color: rgba(255,215,0,0.3);
+    background: rgba(255,215,0,0.04);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(232,53,10,0.15);
+  }
+
+  .salsa-feature-emoji {
+    font-size: 2rem;
+    line-height: 1;
+    display: block;
+  }
+
+  .salsa-feature-nombre {
+    font-family: var(--fuente-titulo);
+    font-size: 1rem;
+    color: var(--color-texto);
+    letter-spacing: 0.5px;
+  }
+
+  /* ============================================
+     PROMOCIONES
+  ============================================ */
+  .promos {
+    background: var(--color-fondo2);
+    padding: 90px 5%;
+  }
+
+  .grid-promos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .card-promo {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    cursor: pointer;
+  }
+
+  .card-promo-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+    filter: brightness(0.45);
+  }
+
+  .card-promo:hover .card-promo-bg { transform: scale(1.08); filter: brightness(0.35); }
+
+  .card-promo-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .promo-tag {
+    background: var(--color-secundario);
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+
+  .card-promo-content h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.7rem;
+    line-height: 1.1;
+  }
+
+  .card-promo-content p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .card-promo-content .promo-precio {
+    color: var(--color-secundario);
+    font-size: 1.35rem;
+    font-weight: 900;
+    display: block;
+    margin-top: 8px;
+  }
+
+  .card-promo-arrow {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 38px; height: 38px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+  }
+
+  .card-promo:hover .card-promo-arrow {
+    background: var(--color-secundario);
+    border-color: var(--color-secundario);
+    color: #000;
+    transform: rotate(45deg);
+  }
+
+  /* ============================================
+     NOSOTROS
+  ============================================ */
+  .nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+
+  .nosotros-img {
+    background-image: url('assets/images/nosotros-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  .nosotros-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 55%, var(--color-fondo) 100%);
+  }
+
+  .nosotros-texto {
+    background: var(--color-fondo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 7%;
+  }
+
+  .nosotros-texto .etiqueta {
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .nosotros-texto h2 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .nosotros-texto h2 span { color: var(--color-secundario); }
+
+  .nosotros-texto p {
+    color: var(--color-texto-suave);
+    line-height: 1.85;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .stats {
+    display: flex;
+    gap: 36px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 2.6rem;
+    color: var(--color-secundario);
+  }
+
+  .stat p {
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* ============================================
+     SUCURSALES
+  ============================================ */
+  .sucursales {
+    padding: 90px 5%;
+    background: var(--color-fondo);
+  }
+
+  .grid-sucursales {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 10px;
+  }
+
+  .card-sucursal {
+    background: var(--color-fondo2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .card-sucursal:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(232,53,10,0.2);
+    border-color: rgba(255,215,0,0.25);
+  }
+
+  .suc-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .card-sucursal h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.35rem;
+    color: var(--color-texto);
+  }
+
+  .card-sucursal p {
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+    line-height: 1.65;
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .suc-tel {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--color-secundario);
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .suc-tel:hover { color: var(--color-primario); }
+
+  /* ============================================
+     FOOTER
+  ============================================ */
+  footer {
+    background: #060606;
+    padding: 65px 5% 28px;
+    border-top: 1px solid rgba(255,215,0,0.07);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .logo-footer {
+    height: 56px;
+    width: auto;
+    display: block;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.3));
+  }
+
+  .footer-brand p {
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    max-width: 280px;
+    font-weight: 600;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .social-btn {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .social-btn:hover {
+    background: var(--color-secundario);
+    border-color: var(--color-secundario);
+    color: #000;
+    transform: translateY(-3px);
+  }
+
+  .footer-col h4 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    color: white;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+
+  .footer-col ul li a {
+    color: var(--color-texto-suave);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  .footer-col ul li a:hover { color: var(--color-secundario); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+    font-weight: 600;
+  }
+
+  /* ============================================
+     SCROLL REVEAL
+  ============================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============================================
+     HAMBURGER BUTTON
+  ============================================ */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%; height: 2px;
+    background: var(--color-texto);
+    border-radius: 2px;
+    transition: transform 0.35s ease, opacity 0.25s ease, background 0.3s;
+    transform-origin: center;
+  }
+
+  .hamburger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+    background: var(--color-secundario);
+  }
+  .hamburger.open span:nth-child(2) {
+    opacity: 0; transform: scaleX(0);
+  }
+  .hamburger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+    background: var(--color-secundario);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 150;
+    background: rgba(8,8,8,0.97);
+    backdrop-filter: blur(18px);
+    padding: 100px 8% 50px;
+    flex-direction: column;
+    gap: 0;
+    transform: translateY(-110%);
+    transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+    border-bottom: 1px solid rgba(255,215,0,0.07);
+  }
+
+  .mobile-menu.open { transform: translateY(0); }
+
+  .mobile-menu li {
+    list-style: none;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .mobile-menu li:first-child {
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .mobile-menu a {
+    display: block;
+    padding: 18px 0;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s, padding-left 0.3s;
+  }
+
+  .mobile-menu a:hover, .mobile-menu a:active {
+    color: var(--color-secundario);
+    padding-left: 8px;
+  }
+
+  .mobile-menu .nav-cta-mobile {
+    display: inline-block;
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+    color: white !important;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(232,53,10,0.5);
+  }
+
+  .mobile-menu .nav-cta-mobile:hover {
+    transform: scale(1.03);
+    padding-left: 32px;
+    background: var(--color-secundario);
+    color: #000 !important;
+  }
+
+  /* ============================================
+     RESPONSIVE
+  ============================================ */
+  @media (max-width: 900px) {
+    .nosotros { grid-template-columns: 1fr; }
+    .nosotros-img { min-height: 300px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none !important; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .salsas-feature-inner { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats { flex-wrap: wrap; gap: 20px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .tabs-menu { gap: 6px; }
+    .tab { padding: 8px 14px; font-size: 0.75rem; }
+    .salsas-feature-tags { grid-template-columns: repeat(2, 1fr); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAVBAR
+============================================ -->
+<nav>
+  <!-- 🖼️ Logo del negocio -->
+  <a href="#">
+    <img src="assets/images/logo-chicknfries.png" alt="Chick 'N Fries" class="logo-nav">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#promos">Promos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#sucursales">Sucursales</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#sucursales" class="nav-cta">🔥 Ordenar</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<ul class="mobile-menu" id="mobile-menu" role="menu">
+  <li><a href="#menu" class="mobile-link">Menú</a></li>
+  <li><a href="#promos" class="mobile-link">Promos</a></li>
+  <li><a href="#nosotros" class="mobile-link">Nosotros</a></li>
+  <li><a href="#sucursales" class="mobile-link">Sucursales</a></li>
+  <li><a href="#contacto" class="mobile-link">Contacto</a></li>
+  <li style="border-bottom:none">
+    <a href="#sucursales" class="nav-cta-mobile mobile-link">🔥 Ordenar Ahora</a>
+  </li>
+</ul>
+
+<!-- ============================================
+     HERO
+     🖼️ Cambia imagen en CSS: .hero-bg → background-image
+     📝 Cambia título, subtítulo y badge
+============================================ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🔥 Chicken Kitchen hecho con amor</span>
+    <h1>
+      El Pollo Que
+      <span class="highlight">Prende Fuego</span>
+    </h1>
+    <p>Chicken Kitchen donde hacemos todo con amor y al momento. Encuentra Tenders, Chicken Burgers y Boneless con salsas que no olvidarás.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Ver Menú</a>
+      <a href="#promos" class="btn-outline">Promociones</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TICKER
+     📝 Cambia los textos aquí (duplicados para loop continuo)
+============================================ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Boneless & Fries</span>
+    <span>Salsas únicas y explosivas</span>
+    <span>Encuéntranos en DIDI Food</span>
+    <span>Hecho con amor y al momento</span>
+    <span>Boneless & Fries</span>
+    <span>Salsas únicas y explosivas</span>
+    <span>Encuéntranos en DIDI Food</span>
+    <span>Hecho con amor y al momento</span>
+  </div>
+</div>
+
+<!-- ============================================
+     MENÚ
+     📝 Edita nombres, descripciones y precios aquí
+============================================ -->
+<section class="seccion" id="menu">
+  <div class="seccion-header reveal">
+    <span class="etiqueta">Nuestro Menú</span>
+    <h2>Elige tu <span>Favorito</span></h2>
+  </div>
+
+  <div class="tabs-menu reveal">
+    <button class="tab activo" data-cat="todos">Todos</button>
+    <button class="tab" data-cat="pollito">🍗 Pollito Frito</button>
+    <button class="tab" data-cat="boneless">🔥 Boneless & Alitas</button>
+    <button class="tab" data-cat="burgers">🍔 Chicken Burgers</button>
+    <button class="tab" data-cat="fries">🍟 Las Fries</button>
+    <button class="tab" data-cat="conofries">🌮 Conofries</button>
+    <button class="tab" data-cat="adicionales">➕ Adicionales</button>
+  </div>
+
+  <div class="menu-contenedor">
+
+    <!-- ==============================
+         POLLITO FRITO
+    ============================== -->
+    <div class="menu-categoria" data-cat="pollito">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🍗</span>
+        <h3>Pollito <span>Frito</span></h3>
+      </div>
+
+      <div class="menu-subseccion">
+        <p class="menu-subseccion-titulo">Paquetes</p>
+        <div class="menu-grid">
+
+          <div class="menu-item destacado reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">6 Piezas</span>
+              <span class="menu-item-precio">$180</span>
+            </div>
+            <span class="menu-item-desc">Incluye 2 complementos chicos (Mac &amp; Cheese o puré).</span>
+            <span class="menu-item-badge">⭐ Popular</span>
+          </div>
+
+          <div class="menu-item destacado reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">8 Piezas</span>
+              <span class="menu-item-precio">$240</span>
+            </div>
+            <span class="menu-item-desc">Incluye 2 complementos grandes (Mac &amp; Cheese o puré).</span>
+          </div>
+
+          <div class="menu-item destacado reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">12 Piezas</span>
+              <span class="menu-item-precio">$320</span>
+            </div>
+            <span class="menu-item-desc">Incluye 2 complementos grandes (Mac &amp; Cheese o puré).</span>
+            <span class="menu-item-badge">🔥 Mejor valor</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="menu-subseccion">
+        <p class="menu-subseccion-titulo">Piezas Individuales</p>
+        <div class="menu-grid">
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">4 Piezas</span>
+              <span class="menu-item-precio">$100</span>
+            </div>
+          </div>
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">6 Piezas</span>
+              <span class="menu-item-precio">$150</span>
+            </div>
+          </div>
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">8 Piezas</span>
+              <span class="menu-item-precio">$190</span>
+            </div>
+          </div>
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">12 Piezas</span>
+              <span class="menu-item-precio">$270</span>
+            </div>
+          </div>
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">1 Pierna</span>
+              <span class="menu-item-precio">$25</span>
+            </div>
+          </div>
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">1 Muslo</span>
+              <span class="menu-item-precio">$30</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         BONELESS, ALITAS & TENDERS
+    ============================== -->
+    <div class="menu-categoria" data-cat="boneless">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🔥</span>
+        <h3>Boneless, Alitas <span>&amp; Tenders</span></h3>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Boneless</span>
+            <span class="menu-item-precio">$120</span>
+          </div>
+          <span class="menu-item-desc">Incluyen papas a la francesa. Elige la salsa y el aderezo.</span>
+          <span class="menu-item-badge">⭐ Popular</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Alitas</span>
+            <span class="menu-item-precio">$125</span>
+          </div>
+          <span class="menu-item-desc">Incluyen papas a la francesa. Elige la salsa y el aderezo.</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Tenders</span>
+            <span class="menu-item-precio">$125</span>
+          </div>
+          <span class="menu-item-desc">Incluyen papas a la francesa. Elige la salsa y el aderezo.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==============================
+         CHICKEN BURGERS
+    ============================== -->
+    <div class="menu-categoria" data-cat="burgers">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🍔</span>
+        <h3>Chicken <span>Burgers</span></h3>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Spicy Chicken</span>
+            <span class="menu-item-precio">$115</span>
+          </div>
+          <span class="menu-item-nota">+ Papas a la francesa por $20</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Classic Chicken</span>
+            <span class="menu-item-precio">$115</span>
+          </div>
+          <span class="menu-item-nota">+ Papas a la francesa por $20</span>
+        </div>
+
+        <div class="menu-item destacado reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Texas Burger</span>
+            <span class="menu-item-precio">$120</span>
+          </div>
+          <span class="menu-item-nota">+ Papas a la francesa por $20</span>
+          <span class="menu-item-badge">🔥 Firma</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==============================
+         LAS FRIES
+    ============================== -->
+    <div class="menu-categoria" data-cat="fries">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🍟</span>
+        <h3>Las <span>Fries</span></h3>
+      </div>
+
+      <div class="menu-subseccion">
+        <p class="menu-subseccion-titulo">Individual</p>
+        <div class="menu-grid">
+
+          <div class="menu-item reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">Clásicas</span>
+              <span class="menu-item-precio">$45</span>
+            </div>
+            <span class="menu-item-desc">200 g de papas a la francesa doradas al punto.</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="menu-subseccion">
+        <p class="menu-subseccion-titulo">Pa' Compartir</p>
+        <div class="menu-grid">
+
+          <div class="menu-item destacado reveal">
+            <div class="menu-item-top">
+              <span class="menu-item-nombre">Fries con Boneless</span>
+              <span class="menu-item-precio">$180</span>
+            </div>
+            <span class="menu-item-desc">500 g de papas a la francesa + 300 g de boneless con queso cheddar rallado. Incluye aderezo y salsa a elegir.</span>
+            <span class="menu-item-badge">👥 Para compartir</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         CONOFRIES
+    ============================== -->
+    <div class="menu-categoria" data-cat="conofries">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🌮</span>
+        <h3>Cono<span>fries</span></h3>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Solo Papas</span>
+            <span class="menu-item-precio">$75</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Papas y Boneless</span>
+            <span class="menu-item-precio">$95</span>
+          </div>
+          <span class="menu-item-badge">⭐ Popular</span>
+        </div>
+
+        <div class="menu-item destacado reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Todo Lleno de Boneless</span>
+            <span class="menu-item-precio">$125</span>
+          </div>
+          <span class="menu-item-badge">🔥 El más cargado</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==============================
+         SALSAS (informativa)
+    ============================== -->
+    <div class="menu-categoria" data-cat="adicionales">
+      <div class="menu-categoria-header">
+        <span class="menu-categoria-icon">🌶️</span>
+        <h3>Nuestras <span>Salsas</span></h3>
+      </div>
+
+      <div class="salsas-grid reveal">
+        <span class="salsa-tag">🔴 Búfalo</span>
+        <span class="salsa-tag">🍯 BBQ</span>
+        <span class="salsa-tag">🥭 Mango Habanero</span>
+        <span class="salsa-tag">🔥 BBQ Hot</span>
+        <span class="salsa-tag">🍗 Alitas</span>
+      </div>
+
+      <!-- ADICIONALES -->
+      <div class="menu-categoria-header" style="margin-top: 40px;">
+        <span class="menu-categoria-icon">➕</span>
+        <h3><span>Adicionales</span></h3>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Mac &amp; Cheese Chico</span>
+            <span class="menu-item-precio">$20</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Mac &amp; Cheese Grande</span>
+            <span class="menu-item-precio">$30</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Puré Chico</span>
+            <span class="menu-item-precio">$20</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Puré Grande</span>
+            <span class="menu-item-precio">$30</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Salsas, Queso o Aderezo Extra</span>
+            <span class="menu-item-precio">$15</span>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="menu-item-top">
+            <span class="menu-item-nombre">Refresco o Agua</span>
+            <span class="menu-item-precio">$25</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- fin .menu-contenedor -->
+</section>
+
+
+<!-- ============================================
+     PROMOCIONES
+     🖼️ Cambia imagen en style="background-image: url(...)"
+     📝 Cambia tag, título, descripción y precio
+============================================ -->
+<section class="promos" id="promos">
+  <div class="seccion-header reveal">
+    <span class="etiqueta">Ofertas</span>
+    <h2>Promo<span>ciones</span></h2>
+  </div>
+
+  <div class="grid-promos">
+    <div class="card-promo reveal">
+      <div class="card-promo-bg" style="background-image: url('assets/images/promo-boneless.jpg')"></div>
+      <div class="card-promo-content">
+        <span class="promo-tag">🔥 Todos los Miércoles</span>
+        <h3>Boneless a Mitad de Precio</h3>
+        <p>En la compra de unos boneless te llevas otros a mitad de precio. ¡Solo los miércoles!</p>
+        <span class="promo-precio">2x1 al 50%</span>
+      </div>
+      <div class="card-promo-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SALSAS FEATURE — Puente visual entre Promos y Nosotros
+============================================ -->
+<section class="salsas-feature" id="salsas">
+  <div class="salsas-feature-inner">
+    <div class="salsas-feature-texto reveal">
+      <span class="etiqueta">Nuestras Salsas</span>
+      <h2>5 Salsas.<br><span>Infinitas Combinaciones.</span></h2>
+      <p>Cada salsa la hacemos con carácter. Desde el clásico BBQ hasta el atrevido Mango Habanero — elige la tuya y lleva tu orden al siguiente nivel.</p>
+    </div>
+    <div class="salsas-feature-tags reveal">
+      <div class="salsa-feature-item">
+        <span class="salsa-feature-emoji">🔴</span>
+        <span class="salsa-feature-nombre">Búfalo</span>
+      </div>
+      <div class="salsa-feature-item">
+        <span class="salsa-feature-emoji">🍯</span>
+        <span class="salsa-feature-nombre">BBQ</span>
+      </div>
+      <div class="salsa-feature-item">
+        <span class="salsa-feature-emoji">🥭</span>
+        <span class="salsa-feature-nombre">Mango Habanero</span>
+      </div>
+      <div class="salsa-feature-item">
+        <span class="salsa-feature-emoji">🔥</span>
+        <span class="salsa-feature-nombre">BBQ Hot</span>
+      </div>
+      <div class="salsa-feature-item">
+        <span class="salsa-feature-emoji">🍗</span>
+        <span class="salsa-feature-nombre">Alitas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     NOSOTROS
+     🖼️ Cambia imagen en CSS: .nosotros-img → background-image
+     📝 Cambia textos y estadísticas
+============================================ -->
+<section class="nosotros" id="nosotros">
+  <div class="nosotros-img"></div>
+  <div class="nosotros-texto reveal">
+    <span class="etiqueta">Nuestra Historia</span>
+    <h2>Pasión Por El <span>Sabor</span></h2>
+    <p>Somos una Chicken Kitchen donde hacemos todo con amor y al momento. Tenders, Chicken Burgers y Boneless preparados frescos, con ingredientes de calidad y salsas artesanales que te harán volver.</p>
+    <p>Porque no hay nada mejor que el pollo que prende fuego.</p>
+    <div class="stats">
+      <div class="stat"><h3>1</h3><p>Sucursal</p></div>
+      <div class="stat"><h3>+5</h3><p>Salsas únicas</p></div>
+      <div class="stat"><h3>🔥</h3><p>Sabor extremo</p></div>
+    </div>
+    <a href="#menu" class="btn-primary">Explorar Menú</a>
+  </div>
+</section>
+
+<!-- ============================================
+     SUCURSALES
+============================================ -->
+<section class="sucursales" id="sucursales">
+  <div class="seccion-header reveal">
+    <span class="etiqueta">Encuéntranos</span>
+    <h2>Nuestra <span>Sucursal</span></h2>
+  </div>
+  <div class="grid-sucursales">
+
+    <div class="card-sucursal reveal">
+      <div class="suc-icon">📍</div>
+      <h3>Chick 'N Fries</h3>
+      <p>Av. Santa Rosa de Lima 1804, Guadalupe, N.L., México</p>
+      <a href="tel:8186035941" class="suc-tel">📞 81 8603 5941</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     📝 Cambia datos de contacto y redes aquí
+============================================ -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/images/logo-chicknfries.png" alt="Chick 'N Fries" class="logo-footer">
+      <p>Chicken Kitchen donde hacemos todo con amor y al momento. Tenders, Chicken Burgers y Boneless. También en DIDI Food.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/chicknfriesmx/" class="social-btn" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://www.instagram.com/chicknfriesmx" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Menú</h4>
+      <ul>
+        <li><a href="#menu">Pollito Frito</a></li>
+        <li><a href="#menu">Boneless, Alitas & Tenders</a></li>
+        <li><a href="#menu">Chicken Burgers</a></li>
+        <li><a href="#menu">Las Fries</a></li>
+        <li><a href="#menu">Conofries</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li><a href="#promos">Promociones</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">📍 Monterrey, México</a></li>
+        <li><a href="tel:8186035941">📞 81 8603 5941</a></li>
+        <li><a href="https://www.facebook.com/chicknfriesmx/" target="_blank">💬 Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Chick 'N Fries. Todos los derechos reservados.</p>
+    <p>Términos de uso · Privacidad · Cookies</p>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Tabs del menú — nuevo sistema por categorías
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
+      tab.classList.add('activo');
+      const cat = tab.dataset.cat;
+      document.querySelectorAll('.menu-categoria').forEach(cat_el => {
+        if (cat === 'todos' || cat_el.dataset.cat === cat) {
+          cat_el.style.display = '';
+        } else {
+          cat_el.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 80
+      ? 'rgba(6,6,6,0.99)'
+      : 'rgba(10,10,10,0.9)';
+  });
+
+  // Hamburger menu
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mobileMenu   = document.getElementById('mobile-menu');
+
+  function toggleMenu(forceClose = false) {
+    const isOpen = mobileMenu.classList.contains('open');
+    if (forceClose || isOpen) {
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    } else {
+      mobileMenu.classList.add('open');
+      hamburgerBtn.classList.add('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  hamburgerBtn.addEventListener('click', () => toggleMenu());
+
+  document.querySelectorAll('.mobile-link, .nav-cta-mobile').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(true));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') toggleMenu(true);
+  });
+</script>
+
+</body>
+</html>
